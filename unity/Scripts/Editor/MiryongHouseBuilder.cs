@@ -1,4 +1,4 @@
-// 메뉴: Tools > 미룡이 > 집 짓기 (2판 배치)
+// 메뉴: Tools > 미룡이 > 집 짓기 (3D 배치)
 // web 3D판과 같은 배치(MiryongLayout.cs)로 집 · 가구 · 오를 자리 · 구역 · 물건 · 미룡이 · 집사 · 빛을 한 번에 만든다.
 // 준비: Assets/Miryong/Models/ 에 가구 FBX(이름.fbx)와 miryong.fbx를 넣는다(MYCATWORLD/unity/Models 폴더 그대로 복사).
 #if UNITY_EDITOR
@@ -15,7 +15,7 @@ namespace Miryong.EditorTools
         float furnitureYawOffset = 0f;   // 가구가 벽 쪽을 보고 있으면 180
         bool addCat = true, addButler = true, bakeNavMesh = true;
 
-        [MenuItem("Tools/미룡이/집 짓기 (2판 배치)")]
+        [MenuItem("Tools/미룡이/집 짓기 (3D 배치)")]
         static void Open() => GetWindow<MiryongHouseBuilder>("미룡이 집 짓기");
 
         void OnGUI()

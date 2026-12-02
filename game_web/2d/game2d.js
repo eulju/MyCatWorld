@@ -1,4 +1,4 @@
-// 미룡이의 하루 — 1판(2D 옆모습 단면)
+// 미룡이의 하루 — 2D(옆모습 단면)
 import { MiryongDay, fmtTime } from '../shared/engine.js';
 import { TUNING } from '../shared/tuning.js';
 import { SUNBEAMS_2D, DROP_ITEMS, WISHES } from '../shared/data.js';
@@ -766,7 +766,7 @@ async function boot() {
   newDay();
   game.paused = true;
   hud.title({
-    name: '미룡이의 하루', sub: '1판 · 2D 옆모습 — 집사가 출근한 하루, 진짜 고양이가 되어 보자',
+    name: '미룡이의 하루', sub: '2D · 옆모습 — 집사가 출근한 하루, 진짜 고양이가 되어 보자',
     img: SPR + 'cat_liedown_07.png',
     keys: 'A/D 걷기 · Shift 달리기 · Space 오르기(↑ 자리 바꾸기) · S 내려가기 · W 문<br>E 행동 · Q 야옹 · Z 꾹 눕기/낮잠 (짧게 = 발라당) · Tab 일기',
     onStart: v => { snd.init(); snd.setVolume(v); newDay(); last = performance.now(); },

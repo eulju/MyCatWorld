@@ -1,4 +1,4 @@
-// 미룡이의 하루 — 2판(3D 고양이 눈높이 3인칭)
+// 미룡이의 하루 — 3D(고양이 눈높이 3인칭)
 import * as THREE from 'three';
 import { GLTFLoader } from '../lib/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from '../lib/addons/environments/RoomEnvironment.js';
@@ -773,7 +773,7 @@ async function boot() {
   newDay(); game.paused = true;
   camera.position.set(cat.x, 1, cat.z - 1);
   hud.title({
-    name: '미룡이의 하루', sub: '2판 · 3D 고양이 눈높이 — VARCO 3D로 만든 미룡이와 우리 집',
+    name: '미룡이의 하루', sub: '3D · 고양이 눈높이 — VARCO 3D로 만든 미룡이와 우리 집',
     img: '../assets/sprites/cat_liedown_07.png',
     keys: 'WASD 걷기 · Shift 달리기 · 마우스 끌기/←→ 카메라 · Space 오르기(R 자리 바꾸기) · C 내려가기<br>E 행동 · Q 야옹 · Z 꾹 눕기/낮잠 (짧게 = 발라당) · Tab 일기',
     onStart: v => { snd.init(); snd.setVolume(v); newDay(); clock.getDelta(); },

@@ -1,4 +1,4 @@
-# 2D판(1판)용 그림 만들기: 3D 모델을 정사영으로 찍어 PNG로 (배경 투명)
+# 2D용 그림 만들기: 3D 모델을 정사영으로 찍어 PNG로 (배경 투명)
 # 미룡이 = 옆모습(오른쪽을 봄) 애니메이션 프레임, 가구 = 정면
 import bpy, sys, os, math, json, mathutils
 a = sys.argv[sys.argv.index('--') + 1:]

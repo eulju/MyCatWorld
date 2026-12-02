@@ -8,7 +8,7 @@ Unity를 쓰지 않는다면 이 폴더는 무시해도 됩니다(웹판만으�
 2. 이 폴더의 `Scripts` 폴더를 `Assets/Miryong/Scripts`로, `Models` 폴더를 `Assets/Miryong/Models`로 복사.
 3. **Edit → Project Settings → Player → Active Input Handling = Both** (스크립트가 `Input.GetKey`를 씀).
 4. **Window → Package Manager → AI Navigation** 설치(집사가 NavMesh로 걸음).
-5. 메뉴 **Tools → 미룡이 → 집 짓기 (2판 배치)** → [집 짓기].
+5. 메뉴 **Tools → 미룡이 → 집 짓기 (3D 배치)** → [집 짓기].
    - 바닥(대리석) · 벽 · VARCO 가구 23개 · 오를 자리 · 숨을 곳 · 햇볕 칸 · 떨어뜨릴 물건 8개 · 미룡이 · 집사 다리 · 빛이 한 번에 생깁니다.
    - 가구 정면이 벽을 보고 있으면 창의 **가구 방향 보정**에 180을 넣고 다시 짓습니다.
 6. ▶ 재생. 키: WASD 걷기 · Shift 달리기 · Space 오르기(R 자리 바꾸기) · C 내려가기 · E 행동 · Q 야옹 · Z 꾹 눕기(짧게 발라당) · Tab 일기 · 마우스 왼쪽 끌기/←→ 카메라

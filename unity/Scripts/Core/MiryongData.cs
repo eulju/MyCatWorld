@@ -62,7 +62,7 @@ namespace Miryong
             new ScheduleEntry{ t=1380, loc="bed",     act="sleep", seat="bed", say="잘 자, 미룡아…" },
         };
 
-        // 2판(3D): 베란다 대신 거실 창가
+        // 3D: 베란다 대신 거실 창가
         public static readonly (string key, float from, float to)[] Sunbeams = {
             ("bed", 420, 600), ("window", 540, 900), ("rug", 600, 780), ("sofa", 780, 960), ("desk", 900, 1080),
         };
