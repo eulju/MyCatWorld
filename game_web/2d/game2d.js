@@ -821,7 +821,8 @@ function drawButler() {
   const b = game.butler(); const x = butler.x; const u = S;
   const pants = '#6f8fb3', slip = '#f3ece0', skin = '#f1d2bb';
   g.save();
-  const sitting = !butler.walking && ['rest', 'laptop', 'phone', 'wake'].includes(butler.act) && Math.abs(butler.x - butler.target.x) < 0.05;
+  const called = game.come && game.real < game.come.until;   // 불려 와서 고양이 곁에 선 집사는 앉지 않는다
+  const sitting = !butler.walking && !called && !SCENES[cam.scene].outdoor && ['rest', 'laptop', 'phone', 'wake'].includes(butler.act) && Math.abs(butler.x - butler.target.x) < 0.05;
   const lying = !butler.walking && butler.act === 'sleep';
   if (lying) {   // 이불 덮인 다리
     g.fillStyle = '#e9c3c3'; roundRect(wx(x - 0.1), wy(0.86), 1.0 * u, 0.2 * u, 0.1 * u); g.fill();

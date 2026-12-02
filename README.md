@@ -6,7 +6,7 @@
 집사가 출근한 하루, 진짜 고양이 **미룡이**가 되어 집을 오르고 · 숨고 · 물건을 떨어뜨리고 · 장난감을 갖고 놀고 · 마당까지 나가 보며 오늘의 소원 세 가지를 채우는 포근한 웹 게임(2D 옆모습).
 
 ## 바로 해 보기
-- **웹(claude.ai 아티팩트)**: https://claude.ai/artifact/EbbHhdpugzLhYdo25YGjTh
+- **웹(claude.ai 아티팩트)**: https://claude.ai/artifact/CsZPX4BowkCbd9isqtUyvF
 - **내 PC에서**: `game_web/start_game.bat` 더블클릭 → 브라우저가 열림(설치 필요 없음, PowerShell 사용). 창을 닫으면 꺼집니다.
   - `index.html`을 그냥 더블클릭하면 브라우저 보안 때문에 안 열립니다(모듈 파일을 읽어야 해서).
 

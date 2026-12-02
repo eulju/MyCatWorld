@@ -27,7 +27,7 @@
   - 장난감: 쥐 인형 `TOYS`(물기/내려놓기/집사에게 주기 → butlerAct 'throw'), 털실 공 덮치기(`pounceYarn`), 나비 쫓기(`chaseButterfly`).
   - 소원 w9 바깥 구경, w10 장난감 놀이(놀이 묶음). 발견 15개(flowers, nest, neighbor 추가).
 - 브라우저 확인: `.claude/launch.json`의 `miryong-2d`(포트 8766, 스크래치 serve 스크립트) — 세션마다 스크립트 경로가 바뀌면 고쳐 쓸 것. 시험용 `window.__game`(setTime, teleport, press, hold, forceWishes, state).
-- 웹 게시본(아티팩트): https://claude.ai/artifact/EbbHhdpugzLhYdo25YGjTh
+- 웹 게시본(아티팩트): https://claude.ai/artifact/CsZPX4BowkCbd9isqtUyvF
 - VARCO 포인트: 2026-12-02 미룡이 재생성 시도에 350 사용(이미지 편집 50 + 3D 200 + 색상 수정 100) → 남은 56,040. 3D를 빼기로 해서 그 결과물("Grey White Tabby Cat")은 쓰지 않음.
 
 ## 남은 일
