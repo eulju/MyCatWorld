@@ -2,7 +2,7 @@
 // 화면 쪽은 매 프레임 update(dt, ctx)를 부르고, 행동이 생기면 swat()/meow() 같은 함수를 부른다.
 // 엔진은 events 배열에 '보여 줄 일'(풍선 · 소리 · 발도장 · 집사 행동)을 쌓고, 화면이 꺼내 쓴다.
 import { TUNING } from './tuning.js';
-import { WISHES, WISH_GROUPS, DISCOVERIES, DROP_ITEMS, BUTLER_SCHEDULE, BIRD_HOURS, LINES, BUTLER_LINES } from './data.js';
+import { WISHES, WISH_GROUPS, DISCOVERIES, DROP_ITEMS, BUTLER_SCHEDULE, BIRD_HOURS, NEIGHBOR_HOURS, BUTTERFLY_HOURS, LINES, BUTLER_LINES } from './data.js';
 
 const pick = (arr, rng) => arr[Math.floor(rng() * arr.length) % arr.length];
 const inRange = (t, a, b) => t >= a && t < b;
@@ -53,7 +53,8 @@ export class MiryongDay {
     this.dropped = new Set();         // 바닥에 떨어진 물건
     this.pickedUp = new Set();        // 집사가 주워 간 물건(오늘 끝)
     this.cat = { asleep: false, lying: false, hidden: false, passout: 0, roomPrev: null, spotPrev: null };
-    this.c = { sunNap: 0, butlerNap: 0, hideRun: 0, lookDown: 0, bird: 0, yarn: 0, pets: 0, top: new Set(), obs: {}, hideSearch: 0, searched: 0, sofaHide: 0 };
+    this.c = { sunNap: 0, butlerNap: 0, hideRun: 0, lookDown: 0, bird: 0, yarn: 0, pets: 0, top: new Set(), obs: {}, hideSearch: 0, searched: 0, sofaHide: 0, butterfly: 0, pounce: 0 };
+    this.wentOut = false;             // 오늘 마당에 나가 봤나
     this.cool = { rub: -99, meow: -99 };
     this.come = null;                 // 야옹으로 부른 집사가 오는 중 {until}
     this.bowlFull = false;
@@ -98,6 +99,8 @@ export class MiryongDay {
   canClimbTo(level) { return !(this.sleepy() && level >= 2); }
   activeSun() { return this.sunbeams.filter(s => inRange(this.t, s.from, s.to)).map(s => s.key); }
   birdsNow() { return BIRD_HOURS.some(([a, b]) => inRange(this.t, a, b)); }
+  neighborNow() { return inRange(this.t, NEIGHBOR_HOURS[0], NEIGHBOR_HOURS[1]); }
+  butterfliesNow() { return inRange(this.t, BUTTERFLY_HOURS[0], BUTTERFLY_HOURS[1]); }
   timeLabel() { return fmtTime(this.t); }
   part() { return partOfDay(this.t); }
 
@@ -185,6 +188,10 @@ export class MiryongDay {
       this.emit({ type: 'butlerAct', act: 'come' }); this.emit({ type: 'butlerAct', act: 'pet', delay: 3 });
       return;
     }
+    if (this.ctx.room === 'yard') {
+      this.emit({ type: 'bubble', who: 'butler', text: BUTLER_LINES.outside, sec: 3, delay: 2 });
+      return;
+    }
     if (this.ctx.room === this.entranceRoom) {
       this.emit({ type: 'bubble', who: 'butler', text: BUTLER_LINES.greet, sec: 3 });
       this.emit({ type: 'butlerAct', act: 'pet' }); this.emit({ type: 'sfx', name: 'trill' });
@@ -241,6 +248,9 @@ export class MiryongDay {
     }
     // ⑤ 새 구경
     if (tags.has('window') && this.birdsNow() && !cat.asleep) { c.bird += dMin; if (c.bird >= 30) this.completeWish('w5', 'b'); }
+    // ⑨ 바깥 구경: 처음 나간 순간 한마디, 나무 꼭대기
+    if (ctx.room === 'yard' && !this.wentOut) { this.wentOut = true; this.emit({ type: 'bubble', who: 'cat', text: LINES.outside, sec: 2.5 }); }
+    if (tags.has('treetop')) this.completeWish('w9', 'a');
     // ⑦ 노트북 위에 눕기
     if (cat.lying && tags.has('laptop') && b.act === 'laptop' && b.home) {
       if (!this.seatEvt.laptop) { this.seatEvt.laptop = true; this.emit({ type: 'bubble', who: 'butler', text: BUTLER_LINES.laptop, sec: 3 }); }
@@ -307,8 +317,36 @@ export class MiryongDay {
     this.emit({ type: 'sfx', name: 'roll' });
     if (this.c.yarn >= 5) this.completeWish('w5', 'a');
   }
+  /** 장난감: 굴러가는 털실 공 덮치기 */
+  pounceYarn() {
+    if (this.cat.asleep || this.cat.hidden) return;
+    this.energy -= this.T.jumpEnergy;
+    this.c.pounce++;
+    this.emit({ type: 'bubble', who: 'cat', text: LINES.pounce, sec: 1.5 });
+    this.emit({ type: 'sfx', name: 'land' });
+    if (this.c.pounce >= 3) this.completeWish('w10', 'b');
+  }
+  /** 장난감: 쥐 인형을 집사에게 갖다주기 → 집사가 던져 준다. 집사가 없으면 false */
+  giveToy() {
+    const b = this.butler();
+    if (this.cat.asleep || !(b.home && b.awake) || !this.ctx.nearButler) return false;
+    this.emit({ type: 'bubble', who: 'butler', text: BUTLER_LINES.fetch, sec: 2.5 });
+    this.emit({ type: 'butlerAct', act: 'throw' });
+    this.emit({ type: 'heart' });
+    this.completeWish('w10', 'a');
+    return true;
+  }
+  /** 마당: 나비 쫓기(잡지는 못함) */
+  chaseButterfly() {
+    if (this.cat.asleep || this.cat.hidden) return;
+    this.energy -= this.T.jumpEnergy;
+    this.c.butterfly++;
+    this.emit({ type: 'bubble', who: 'cat', text: LINES.butterflyMiss, sec: 1.6, delay: 0.5 });
+    if (this.c.butterfly >= 3) this.completeWish('w9', 'b');
+  }
   inspect(id) {
     if (id === 'bird' && !this.birdsNow()) { this.emit({ type: 'bubble', who: 'cat', text: '새가 없네… 나중에 다시 와 볼까?', sec: 2 }); return false; }
+    if (id === 'neighbor' && !this.neighborNow()) { this.emit({ type: 'bubble', who: 'cat', text: LINES.noNeighbor, sec: 2.5 }); return false; }
     this.emit({ type: 'sfx', name: 'sniff' });
     return this.discover(id);
   }

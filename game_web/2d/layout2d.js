@@ -18,6 +18,19 @@ export const SCENES = {
   bedroom: { width: 7.0, rooms: [{ id: 'bedroom', name: '안방', x0: 0, x1: 7.0, floor: 'marble' }], windows: [{ x0: 1.6, x1: 3.2, y0: 1.1, y1: 2.0 }], partitions: [] },
   smallroom: { width: 5.6, rooms: [{ id: 'smallroom', name: '작은방', x0: 0, x1: 5.6, floor: 'marble' }], windows: [{ x0: 2.0, x1: 3.2, y0: 1.2, y1: 2.0 }], partitions: [] },
   bathroom: { width: 3.4, rooms: [{ id: 'bathroom', name: '화장실', x0: 0, x1: 3.4, floor: 'tile' }], windows: [], partitions: [] },
+  // 집 밖: 담장으로 둘러싸인 마당(현관 고양이 문으로 나간다). 왼쪽 끝은 집 바깥벽.
+  yard: { width: 14.0, outdoor: true, rooms: [{ id: 'yard', name: '마당', x0: 0, x1: 14.0, floor: 'grass' }], windows: [], partitions: [] },
+};
+// 마당 그림 요소(코드로 그림)
+export const YARD = {
+  house: { x1: 1.8 },                       // 집 바깥벽(왼쪽 끝 ~ x1)
+  flowerbed: { x0: 2.2, x1: 3.6 },
+  bench: { x0: 4.3, x1: 5.5, y: 0.45 },
+  stonewall: { x0: 5.6, x1: 8.8, y: 1.3 },  // 올라가 걸을 수 있는 돌담
+  stump: { x0: 9.3, x1: 9.7, y: 0.4 },
+  tree: { x: 10.55 },
+  neighborX: 5.95,                         // 이웃 고양이 앉는 자리(돌담 위)
+  butterfly: { x0: 2.0, x1: 13.2, y0: 0.3, y1: 1.0 },
 };
 
 // 문: W로 오간다. from 장면의 x ↔ to 장면의 x
@@ -25,6 +38,7 @@ export const DOORS = [
   { id: 'd_bed', a: { scene: 'main', x: 11.75 }, b: { scene: 'bedroom', x: 0.6 }, name: '안방 문' },
   { id: 'd_small', a: { scene: 'main', x: 19.1 }, b: { scene: 'smallroom', x: 0.6 }, name: '작은방 문' },
   { id: 'd_bath', a: { scene: 'main', x: 20.1 }, b: { scene: 'bathroom', x: 0.6 }, name: '화장실 문' },
+  { id: 'd_yard', kind: 'petdoor', a: { scene: 'main', x: 22.6 }, b: { scene: 'yard', x: 0.9 }, name: '고양이 문' },
 ];
 export const FRONT_DOOR = { scene: 'main', x: 22.6 };
 
@@ -83,6 +97,13 @@ export const SPOTS = [
   { id: 'floor_bedroom', scene: 'bedroom', x0: 0.15, x1: 6.85, y: 0, level: 0, name: '안방 바닥' },
   { id: 'floor_smallroom', scene: 'smallroom', x0: 0.15, x1: 5.45, y: 0, level: 0, name: '작은방 바닥' },
   { id: 'floor_bathroom', scene: 'bathroom', x0: 0.15, x1: 2.65, y: 0, level: 0, name: '화장실 바닥' },
+  { id: 'floor_yard', scene: 'yard', x0: 0.5, x1: 13.6, y: 0, level: 0, name: '마당 잔디' },
+  // 마당
+  { id: 'bench', scene: 'yard', x0: 4.3, x1: 5.5, y: 0.45, level: 1, name: '나무 벤치', tags: ['sun:yard'] },
+  { id: 'stonewall', scene: 'yard', x0: 5.6, x1: 8.8, y: 1.3, level: 2, name: '돌담 위', tags: ['sun:yard', 'inspect:neighbor'] },
+  { id: 'stump', scene: 'yard', x0: 9.3, x1: 9.7, y: 0.4, level: 1, name: '나무 그루터기' },
+  { id: 'branch_low', scene: 'yard', x0: 9.75, x1: 10.4, y: 1.15, level: 2, name: '아랫가지' },
+  { id: 'treetop', scene: 'yard', x0: 10.6, x1: 11.4, y: 1.95, level: 3, name: '나무 꼭대기', tags: ['treetop', 'inspect:nest'] },
   // 베란다
   { id: 'basket', scene: 'main', x0: 0.42, x1: 0.8, y: 0.43, level: 1, name: '빨래 바구니 뚜껑' },
   { id: 'sill', scene: 'main', x0: 1.0, x1: 2.2, y: 0.9, level: 2, name: '베란다 창틀', tags: ['window', 'inspect:bird'] },
@@ -133,10 +154,20 @@ export const ZONES = [
   { scene: 'main', x0: 22.0, x1: 22.9, kind: 'inspect', id: 'shoes' },
   { scene: 'main', x0: 6.3, x1: 6.7, kind: 'yarn' },
   { scene: 'bedroom', x0: 1.8, x1: 3.4, kind: 'hide', key: 'blanket', name: '이불 속', onSpot: 'bed' },
+  // 마당: 낮엔 어디나 햇볕
+  { scene: 'yard', x0: 0.5, x1: 13.6, kind: 'sun', key: 'yard' },
+  { scene: 'yard', x0: 2.2, x1: 3.6, kind: 'hide', key: 'flowers', name: '꽃덤불 속', inspect: 'flowers' },
+  { scene: 'yard', x0: 4.4, x1: 5.4, kind: 'hide', key: 'bench', name: '벤치 밑' },
 ];
+// 장난감: 쥐 인형(물고 다니기) — 처음 놓인 자리
+export const TOYS = [{ id: 'mouse', scene: 'main', x: 4.35 }];
 
-// 떨어뜨릴 물건 8개: 놓인 자리와 x
+// 떨어뜨릴 물건: 놓인 자리와 x (가장자리에 가까울수록 톡 한 번에 떨어짐)
 export const ITEMS = [
+  { id: 'book', spot: 'shelf_mid', x: 9.22 },
+  { id: 'cup', spot: 'table', x: 13.5 },
+  { id: 'toothbrush', spot: 'sink', x: 2.4 },
+  { id: 'pinecone', spot: 'stonewall', x: 8.6 },
   { id: 'remote', spot: 'tv_right', x: 8.3 },
   { id: 'tissue', spot: 'table', x: 14.25 },
   { id: 'cap', spot: 'counter', x: 15.25 },

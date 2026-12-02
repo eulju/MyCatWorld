@@ -6,7 +6,7 @@ $listener.Prefixes.Add("http://localhost:$port/")
 $listener.Start()
 Write-Host "미룡이의 하루: http://localhost:$port/  (이 창을 닫으면 게임 서버가 꺼집니다)"
 Start-Process "http://localhost:$port/index.html"
-$mime = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json'; '.png'='image/png'; '.css'='text/css'; '.glb'='model/gltf-binary' }
+$mime = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.json'='application/json'; '.png'='image/png'; '.css'='text/css'; }
 while ($listener.IsListening) {
   $ctx = $listener.GetContext()
   $path = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))

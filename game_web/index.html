@@ -10,7 +10,7 @@
   .sub{margin:8px 0 26px;color:#7a6250;font-size:17px;text-align:center;line-height:1.6}
   .cat{height:min(30vh,230px);filter:drop-shadow(0 12px 14px rgba(0,0,0,.25));margin-bottom:10px}
   .cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
-  a.card{display:block;width:300px;text-decoration:none;color:inherit;background:rgba(255,251,242,.92);border-radius:20px;padding:20px 22px;box-shadow:0 10px 26px rgba(90,60,30,.22);transition:transform .2s}
+  a.card{display:block;width:min(420px,100%);text-decoration:none;color:inherit;background:rgba(255,251,242,.92);border-radius:20px;padding:20px 22px;box-shadow:0 10px 26px rgba(90,60,30,.22);transition:transform .2s}
   a.card:hover{transform:translateY(-4px)}
   .card b{font-size:22px}
   .card .tag{display:inline-block;background:var(--honey);color:#fff;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:700;margin-left:6px;vertical-align:3px}
@@ -20,12 +20,12 @@
 <body>
   <img class="cat" src="assets/sprites/cat_liedown_07.png" alt="햇볕에 누운 미룡이">
   <h1>미룡이의 하루</h1>
-  <div class="sub">집사가 출근한 하루, 진짜 고양이 미룡이가 되어<br>오르고 · 숨고 · 햇볕 따라 낮잠 자며 오늘의 소원 세 가지를 채워 보세요.</div>
+  <div class="sub">집사가 출근한 하루, 진짜 고양이 미룡이가 되어<br>오르고 · 숨고 · 떨어뜨리고 · 놀고 · 마당까지 나가 보며 오늘의 소원 세 가지를 채워 보세요.</div>
   <div class="cards">
-    <a class="card" href="2d/index.html"><b>2D</b><span class="tag">옆모습</span>
-      <p>집을 옆에서 자른 단면. 베란다 · 거실 · 부엌 · 현관 + 안방 · 작은방 · 화장실 7곳.<br>A/D 걷기 · Space 오르기 · S 내려가기 · W 문 · E 행동 · Q 야옹 · Z 꾹 낮잠 · Tab 일기</p></a>
-    <a class="card" href="3d/index.html"><b>3D</b><span class="tag">고양이 눈높이</span>
-      <p>미룡이 뒤를 따라가는 3인칭. 거실 · 부엌 · 안방 · 작은방 · 현관 5곳, 대리석 바닥.<br>WASD 걷기 · 마우스 끌기 카메라 · Space 오르기 · C 내려가기 · E 행동 · Z 꾹 낮잠</p></a>
+    <a class="card" href="2d/index.html"><b>게임 시작</b><span class="tag">옆모습</span>
+      <p>집을 옆에서 자른 단면. 베란다 · 거실 · 부엌 · 현관 · 안방 · 작은방 · 화장실, 그리고 고양이 문 너머 마당.<br>
+      물건 톡톡 밀어 떨어뜨리기 · 쥐 인형 물어 오기 · 털실 공 덮치기 · 나비 쫓기 · 나무 꼭대기 오르기<br>
+      A/D 걷기 · Space 오르기 · S 내려가기 · W 문 · E 행동 · Q 야옹 · Z 꾹 낮잠 · Tab 일기</p></a>
   </div>
   <div class="foot">미룡이 · 가구 · 장난감: VARCO 3D로 만들고 Blender로 다듬음 · 하루 = 실제 약 20분<br>소리는 임시(브라우저 합성음) — VARCO Sound 파일로 바꿀 자리가 준비되어 있어요.</div>
 </body></html>

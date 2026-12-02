@@ -130,7 +130,7 @@ export class HUD {
     p.innerHTML = `<div><h2>${d.date} 미룡이 일기</h2><h3>오늘의 소원</h3>${wishes}
        ${final ? `<h3>미룡이 한마디</h3><div class="line">"${d.line}"</div>` : ''}
        ${final && d.perfect ? '<div class="big-stamp">🐾 완벽한 하루!</div>' : ''}</div>
-       <div><h3>오늘 찾은 것 (${d.found.length} / 12)</h3><div class="grid12">${disc}</div>
+       <div><h3>오늘 찾은 것 (${d.found.length} / ${d.all.length})</h3><div class="grid12">${disc}</div>
        ${final ? `<h3>오늘의 한 장면 — ${d.scene || ''}에서 잠듦</h3><div class="scene">${sceneImg ? `<img src="${sceneImg}">` : ''}</div>` : ''}
        <div class="btns">${final ? '<button class="b" id="d-again">다시 하기</button><button class="b alt" id="d-quit">끝내기</button>' : '<button class="b alt" id="d-close">닫기 (Tab)</button>'}</div></div>`;
     this.$('diary').classList.add('show');

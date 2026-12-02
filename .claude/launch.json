@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "miryong-2d",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\mbc\\AppData\\Local\\Temp\\claude\\74274a29078739bc\\9cf1296f-3aca-4629-ae91-93b95c750fbb\\scratchpad\\serve_test.ps1"],
+      "port": 8766
+    }
+  ]
+}
